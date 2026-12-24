@@ -84,6 +84,34 @@ object OtpExtractor {
     private val trailingDecimalRegex = Regex("""\b\d[\d,]*\.\d{1,2}\b""")
     private val urlRegex = Regex("""https?://\S+|www\.\S+""", RegexOption.IGNORE_CASE)
 
+    private val knownSenderShortcodes = setOf(
+        "3737", "8558", "8559", "8287", "8116", "8333", "8383",
+        "8726", "9999", "8001", "8000", "3232", "4444"
+    )
+
+    // Detects wrapped long uppercase/lowercase hex lines (e.g., Easypaisa's 64-char encrypted auto-fetch OTP)
+    private val hexChunkRegex = Regex("""(?i)\b[0-9A-F]{12,}\b""")
+
+    /**
+     * Detects a long encrypted hex OTP token (like Easypaisa's 64-character auto-fetch SMS).
+     * Returns the joined hex string when found, or null for normal numeric OTP messages.
+     */
+    fun detectEncryptedHexToken(rawText: String): String? {
+        if (rawText.isBlank()) return null
+        val normalized = rawText.replace("\r\n", "\n")
+        val chunks = hexChunkRegex.findAll(normalized)
+            .map { it.value }
+            .filter { token ->
+                val hasLetter = token.any { it in 'A'..'F' || it in 'a'..'f' }
+                val hasDigit = token.any { it.isDigit() }
+                hasLetter && hasDigit
+            }
+            .toList()
+        if (chunks.isEmpty()) return null
+        val combined = chunks.joinToString("")
+        return if (combined.length >= 24) combined else null
+    }
+
     /**
      * Extracts ranked OTP candidates from raw OCR text.
      * The first element is the most likely OTP code.
@@ -96,6 +124,11 @@ object OtpExtractor {
             .replace('\u2014', '-')
             .replace('\u00A0', ' ')
             .replace("\r\n", "\n")
+
+        // Never pick sender shortcodes (e.g., 3737, 8558) when the message carries an encrypted hex auto-fetch token
+        if (detectEncryptedHexToken(normalized) != null) {
+            return emptyList()
+        }
 
         val lowerFull = normalized.lowercase(Locale.US)
         val hasStrongGlobal = strongKeywords.any { lowerFull.contains(it) }
@@ -310,6 +343,17 @@ object OtpExtractor {
         val lineEnd = original.indexOf('\n', end).let { if (it < 0) original.length else it }
         val line = original.substring(lineStart, lineEnd).trim()
         return line.length <= 10 && line.any { it.isDigit() }
+    }
+
+    private fun isSenderShortcodeHeader(original: String, digits: String, start: Int, end: Int): Boolean {
+        if (!isStandaloneOnLine(original, start, end)) return false
+        val before = original.substring(0, start).trim()
+        val after = original.substring(end).trim()
+        // Known Pakistani bank/wallet shortcodes appearing on a standalone header line
+        if (digits in knownSenderShortcodes && after.isNotEmpty()) return true
+        // Any bare 4-digit line right at the top of an SMS message before body text ("Your ...", "Dear ...")
+        if (before.isEmpty() && digits.length == 4 && after.length >= 12) return true
+        return false
     }
 
     private fun isLikelyUnlabeledYear(digits: String): Boolean {

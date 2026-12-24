@@ -93,6 +93,30 @@ class OtpExtractorTest {
     }
 
     @Test
+    fun rejectsSenderShortcodeAndDetectsEncryptedHexOtp() {
+        val sms = """
+            3737
+            Your easypaisa OTP
+            for 03001234567 is
+            0A1B2C3D4E5F6071
+            1234567890ABCDEF
+            ABCDEF0123456789
+            7F6E5D4C3B2A1908
+        """.trimIndent()
+        assertNull(OtpExtractor.extractBest(sms))
+        assertEquals(64, OtpExtractor.detectEncryptedHexToken(sms)?.length)
+    }
+
+    @Test
+    fun ignoresHeaderSenderShortcodeForNormalNumericOtp() {
+        val sms = """
+            3737
+            Your OTP is 582914. Do not share with anyone.
+        """.trimIndent()
+        assertEquals("582914", OtpExtractor.extractBest(sms))
+    }
+
+    @Test
     fun formatsDisplayCodesProperly() {
         assertEquals("482 913", OtpExtractor.formatForDisplay("482913"))
         assertEquals("4821", OtpExtractor.formatForDisplay("4821"))

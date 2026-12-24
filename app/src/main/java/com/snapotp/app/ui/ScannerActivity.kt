@@ -341,6 +341,14 @@ class ScannerActivity : AppCompatActivity() {
                 } else {
                     lastLiveCode = null
                     liveConfirmCount = 0
+                    if (OtpExtractor.detectEncryptedHexToken(visionText.text) != null) {
+                        runOnUiThread {
+                            if (!isPausedForResult) {
+                                binding.tvScanStatus.text =
+                                    "Encrypted auto-fetch OTP detected.\nCannot paste manually — SIM must be in this phone."
+                            }
+                        }
+                    }
                 }
             }
             .addOnCompleteListener {
@@ -377,7 +385,12 @@ class ScannerActivity : AppCompatActivity() {
                                 val delay = if (candidates.size == 1 && candidates[0].score >= 70) 850L else 1800L
                                 showDetectedCandidates(candidates, autoSendMs = delay)
                             } else {
-                                binding.tvScanStatus.text = getString(R.string.scanner_no_code)
+                                binding.tvScanStatus.text =
+                                    if (OtpExtractor.detectEncryptedHexToken(visionText.text) != null) {
+                                        "Encrypted auto-fetch OTP detected.\nCannot paste manually — SIM must be in this phone."
+                                    } else {
+                                        getString(R.string.scanner_no_code)
+                                    }
                             }
                         }
                         .addOnFailureListener {
@@ -414,7 +427,12 @@ class ScannerActivity : AppCompatActivity() {
                     if (candidates.isNotEmpty()) {
                         showDetectedCandidates(candidates, autoSendMs = 1500L)
                     } else {
-                        binding.tvScanStatus.text = getString(R.string.scanner_no_code)
+                        binding.tvScanStatus.text =
+                            if (OtpExtractor.detectEncryptedHexToken(visionText.text) != null) {
+                                "Encrypted auto-fetch OTP detected.\nCannot paste manually — SIM must be in this phone."
+                            } else {
+                                getString(R.string.scanner_no_code)
+                            }
                     }
                 }
                 .addOnFailureListener {
