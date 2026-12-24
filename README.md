@@ -1,5 +1,9 @@
 # SnapOTP (Offline Camera OTP Scanner & Auto-Paster for Android)
 
+### Download APK
+- **[SnapOTP-lite.apk (2.6 MB — Recommended)](https://github.com/kianikianii139-arch/SnapOTP/raw/main/downloads/SnapOTP-lite.apk)** — Fast download, uses Android's built-in Google Play Services OCR engine (needs Wi-Fi once on first scan, then works offline).
+- **[SnapOTP-full-offline.apk (48 MB)](https://github.com/kianikianii139-arch/SnapOTP/raw/main/downloads/SnapOTP-full-offline.apk)** — Includes the full bundled offline ML Kit OCR model inside the APK.
+
 Built specifically for **non-PTA / Wi-Fi-only Android phones** that receive OTP verification codes on a second phone.
 
 - **100% Offline & Private** — Bundled Google ML Kit text recognition (`text-recognition:16.0.1`), **no `INTERNET` permission** (explicitly stripped in the merged manifest), and OTP codes stay in memory only (never saved to disk).
