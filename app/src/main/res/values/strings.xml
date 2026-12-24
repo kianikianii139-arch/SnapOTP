@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SnapOTP</string>
+    <string name="app_tagline">Scan OTP from another phone. Paste straight into any app — 100% offline.</string>
+
+    <string name="accessibility_service_label">SnapOTP Auto-Paste</string>
+    <string name="accessibility_service_description">Detects which app is currently asking for a verification code and pastes the OTP you just scanned with your camera into its code box. Never reads passwords, never saves data, and has zero internet permission.</string>
+
+    <string name="tile_label">Scan OTP</string>
+
+    <string name="notif_channel_name">SnapOTP Floating Bubble</string>
+    <string name="notif_channel_desc">Keeps the quick OTP scanner button ready over other apps</string>
+    <string name="notif_title">SnapOTP bubble is active</string>
+    <string name="notif_text">Tap the floating button whenever an app asks for an OTP code.</string>
+    <string name="notif_action_scan">Scan Now</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <string name="btn_start_bubble">Start Floating Bubble</string>
+    <string name="btn_stop_bubble">Stop Floating Bubble</string>
+    <string name="btn_scan_now">Scan Now</string>
+
+    <string name="setup_title">Quick Setup</string>
+    <string name="perm_camera_title">1. Camera Access</string>
+    <string name="perm_camera_desc">Needed to take a picture of the OTP on your other phone.</string>
+    <string name="perm_overlay_title">2. Floating Bubble</string>
+    <string name="perm_overlay_desc">Lets the scan button float over WhatsApp, banks, and login apps.</string>
+    <string name="perm_access_title">3. Auto-Paste Service</string>
+    <string name="perm_access_desc">Finds the OTP box in the open app and fills the scanned code automatically.</string>
+    <string name="perm_access_hint">If Android shows \"Restricted setting\", open App Info → ⋮ (top-right) → Allow restricted settings, then enable SnapOTP.</string>
+
+    <string name="status_ready">Ready</string>
+    <string name="status_needed">Enable</string>
+    <string name="status_optional">Recommended</string>
+
+    <string name="scanner_hint">Point at the OTP code on your other phone</string>
+    <string name="scanner_scanning">Reading code offline…</string>
+    <string name="scanner_no_code">No OTP code found. Try moving closer or tapping the code to focus.</string>
+    <string name="scanner_use_code">Paste Now</string>
+    <string name="scanner_rescan">Rescan</string>
+    <string name="scanner_auto_send">Sending to %1$s…</string>
+    <string name="scanner_auto_copy">Copying %1$s…</string>
+    <string name="scanner_target_prefix">For: %1$s</string>
+</resources>

@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Top-left corner -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M4,9V6A2,2 0 0,1 6,4H9"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <!-- Top-right corner -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M15,4H18A2,2 0 0,1 20,6V9"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <!-- Bottom-right corner -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M20,15V18A2,2 0 0,1 18,20H15"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <!-- Bottom-left corner -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M9,20H6A2,2 0 0,1 4,18V15"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.2" />
+    <!-- OTP digit dots -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,12m-1.3,0a1.3,1.3 0 1,0 2.6,0a1.3,1.3 0 1,0 -2.6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,12m-1.3,0a1.3,1.3 0 1,0 2.6,0a1.3,1.3 0 1,0 -2.6,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,12m-1.3,0a1.3,1.3 0 1,0 2.6,0a1.3,1.3 0 1,0 -2.6,0" />
+</vector>
